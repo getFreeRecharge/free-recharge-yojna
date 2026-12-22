@@ -16,9 +16,10 @@
             <p><strong>यह एक काल्पनिक मनोरंजन पोर्टल है।</strong> कोई वास्तविक सरकारी योजना, रिचार्ज या भुगतान नहीं है।</p>
             <ul>
                 <li>अपना नाम और 10 अंकों का मोबाइल नंबर भरें।</li>
-                <li>नंबर कहीं सेव नहीं किया जाता।</li>
+                <li>डेमो के लिए नाम व नंबर Firebase में सेव होता है।</li>
                 <li>"आगे बढ़ें" दबाने पर 10 सेकंड की प्रोसेसिंग दिखेगी।</li>
-                <li>फिर एक मजेदार वीडियो अपने आप चलेगा (लूप में)।</li>
+                <li>फिर एक मजेदार वीडियो अपने आप चलेगा (लूप में, म्यूट)।</li>
+                <li>वीडियो पर टैप करने से आवाज़ आ जाएगी।</li>
                 <li>नीचे WhatsApp शेयर बटन से दोस्तों को भेज सकते हैं।</li>
                 <li>कमेंट बॉक्स में लिखा संदेश सेव नहीं होता—केवल डेमो है।</li>
             </ul>
@@ -53,7 +54,7 @@
         <div class="content">
             <p class="description">
                 मनोरंजन के लिए अपना नाम और 10 अंकों का मोबाइल नंबर दर्ज करें।
-                <br><strong>नंबर कहीं सेव नहीं किया जाता।</strong>
+                <br><strong>डेमो के लिए यह जानकारी Firebase में सेव होती है।</strong>
             </p>
 
             <form id="rechargeForm" novalidate>
@@ -105,6 +106,7 @@
             </div>
 
             <div class="message" id="finalMessage">😂 अरे! आपके साथ Prank हुआ!</div>
+            <p class="tap-hint" id="tapHint">🔊 आवाज़ के लिए वीडियो पर टैप करें</p>
 
             <button class="whatsapp-btn" id="shareButton" type="button">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -130,7 +132,7 @@
                     <li><strong>लाभ:</strong> कोई वास्तविक लाभ नहीं</li>
                     <li><strong>आवश्यक दस्तावेज:</strong> कोई नहीं</li>
                     <li><strong>प्रक्रिया:</strong> नाम व नंबर भरें → 10 सेकंड प्रोसेसिंग → मजेदार वीडियो</li>
-                    <li><strong>डेटा सुरक्षा:</strong> नाम/नंबर कहीं सेव नहीं होता</li>
+                    <li><strong>डेटा:</strong> डेमो के लिए नाम/नंबर Firebase में सेव होता है</li>
                 </ul>
                 <p class="details-warn">⚠️ यह वास्तविक सरकारी योजना नहीं है। किसी भी प्रकार का भुगतान न करें।</p>
             </div>
@@ -201,6 +203,6 @@
     <br><br>© 2026 Prank Entertainment
 </footer>
 
-<script src="script.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>
