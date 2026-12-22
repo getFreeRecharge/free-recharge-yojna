@@ -69,7 +69,6 @@ form.addEventListener("submit", async function (e) {
         });
     } catch (err) {
         console.error("Firebase save failed:", err);
-        // सेव न हो पाए तो भी प्रैंक आगे चलेगा
     }
 
     formScreen.classList.add("hidden");
@@ -92,7 +91,6 @@ function startProcessing() {
         "लगभग पूरा हो गया..."
     ];
 
-    // 100 steps × 100ms = 10000ms (10 सेकंड)
     const timer = setInterval(function () {
         value++;
         percent.textContent = value + "%";
@@ -117,7 +115,7 @@ function showResult() {
     characterNameEl.textContent = friendName;
     finalMessage.textContent = "😂 " + friendName + " भाई, आपके साथ Prank हुआ!";
 
-    // iOS autoplay के लिए जरूरी: म्यूट से शुरू
+    // iOS autoplay के लिए: म्यूट से शुरू
     prankVideo.muted = true;
     tapHint.classList.remove("hidden");
 
@@ -144,12 +142,12 @@ prankVideo.addEventListener("click", function () {
     }
 });
 
-/* ================= वीडियो लूप (auto repeat) ================= */
+/* ================= वीडियो लूप ================= */
 prankVideo.addEventListener("ended", function () {
     prankVideo.currentTime = 0;
     const p = prankVideo.play();
     if (p !== undefined) {
-        p.catch(function () { /* autoplay ब्लॉक */ });
+        p.catch(function () {});
     }
 });
 
@@ -173,7 +171,7 @@ document.getElementById("shareButton").addEventListener("click", function () {
     window.open(whatsappURL, "_blank");
 });
 
-/* ================= COMMENTS (डेमो — सेव नहीं होता) ================= */
+/* ================= COMMENTS (डेमो) ================= */
 const commentInput = document.getElementById("commentInput");
 const commentSendBtn = document.getElementById("commentSendBtn");
 const commentNote = document.getElementById("commentNote");
@@ -187,7 +185,6 @@ commentSendBtn.addEventListener("click", function () {
         return;
     }
 
-    // कमेंट कहीं सेव नहीं होता — न ही DOM में जोड़ा जाता है।
     commentInput.value = "";
     commentNote.textContent =
         "✅ धन्यवाद! (डेमो: यह कमेंट सेव नहीं किया गया)";
