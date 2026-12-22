@@ -169,17 +169,24 @@ button { border: none; cursor: pointer; font-size: 15px; font-weight: bold; }
 .video-wrap {
     position: relative;
     width: 100%;
-    background: transparent;   /* काली पट्टी हटाई */
+    background: transparent;
     overflow: hidden;
     border-radius: 8px;
-    display: inline-block;     /* ऊंचाई वीडियो के अनुसार */
+    display: inline-block;
+    font-size: 0;        /* नीचे की खाली जगह हटाए */
+    line-height: 0;
+    padding: 0;
+    margin: 0;
 }
 
 video {
     display: block;
     width: 100%;
-    height: auto;              /* max-height हटाया */
-    object-fit: contain;
+    height: auto;
+    object-fit: cover;   /* काली पट्टी हटाए, फ्रेम भर दे */
+    margin: 0;
+    padding: 0;
+    vertical-align: top;
 }
 
 /* नाम ओवरले: बिना black background, हल्का left */
