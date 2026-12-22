@@ -1,3 +1,21 @@
+/* ================= FIREBASE ================= */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBplaDzrpzw8Bk9T6xkqpBvs99yP8g9xh8",
+  authDomain: "silent-vipres-clan.firebaseapp.com",
+  databaseURL: "https://silent-vipres-clan-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "silent-vipres-clan",
+  storageBucket: "silent-vipres-clan.firebasestorage.app",
+  messagingSenderId: "1083941595966",
+  appId: "1:1083941595966:web:df251f24695d362e615a6f",
+  measurementId: "G-PR5XV3ZJD3"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
 /* ================= POPUP ================= */
 const popupOverlay = document.getElementById("popupOverlay");
 const popupCloseBtn = document.getElementById("popupCloseBtn");
@@ -22,11 +40,12 @@ const loadingText = document.getElementById("loadingText");
 const prankVideo = document.getElementById("prankVideo");
 const characterNameEl = document.getElementById("characterName");
 const finalMessage = document.getElementById("finalMessage");
+const tapHint = document.getElementById("tapHint");
 
 let friendName = "";
 
 /* ================= FORM SUBMIT ================= */
-form.addEventListener("submit", function (e) {
+form.addEventListener("submit", async function (e) {
     e.preventDefault();
 
     friendName = document.getElementById("userName").value.trim();
@@ -41,7 +60,17 @@ form.addEventListener("submit", function (e) {
         return;
     }
 
-    // नंबर कहीं सेव नहीं किया जाता — केवल वैलिडेशन।
+    // Firebase में सेव (डेमो के लिए)
+    try {
+        await push(ref(db, "applications"), {
+            name: friendName,
+            mobile: mobile,
+            time: new Date().toISOString()
+        });
+    } catch (err) {
+        console.error("Firebase save failed:", err);
+        // सेव न हो पाए तो भी प्रैंक आगे चलेगा
+    }
 
     formScreen.classList.add("hidden");
     homeBanner.classList.add("hidden");
@@ -88,8 +117,9 @@ function showResult() {
     characterNameEl.textContent = friendName;
     finalMessage.textContent = "😂 " + friendName + " भाई, आपके साथ Prank हुआ!";
 
-    // iOS autoplay के लिए जरूरी
+    // iOS autoplay के लिए जरूरी: म्यूट से शुरू
     prankVideo.muted = true;
+    tapHint.classList.remove("hidden");
 
     prankVideo.currentTime = 0;
     const playPromise = prankVideo.play();
@@ -101,6 +131,18 @@ function showResult() {
         });
     }
 }
+
+/* ================= वीडियो टैप पर आवाज़ ================= */
+prankVideo.addEventListener("click", function () {
+    if (prankVideo.muted) {
+        prankVideo.muted = false;
+        tapHint.classList.add("hidden");
+        prankVideo.play().catch(function () {});
+    } else {
+        prankVideo.muted = true;
+        tapHint.classList.remove("hidden");
+    }
+});
 
 /* ================= वीडियो लूप (auto repeat) ================= */
 prankVideo.addEventListener("ended", function () {
