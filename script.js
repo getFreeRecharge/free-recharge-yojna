@@ -113,7 +113,7 @@ function showResult() {
     resultScreen.classList.remove("hidden");
 
     characterNameEl.textContent = friendName;
-    finalMessage.textContent = "😂 " + friendName + " भाई, आपके साथ Prank हुआ!";
+    finalMessage.textContent = "🖕" + friendName + " अब अपने दोस्त का भी भला करदो लिंक शेयर करके  !";
 
     // iOS autoplay के लिए: म्यूट से शुरू
     prankVideo.muted = true;
@@ -162,7 +162,7 @@ document.addEventListener("visibilitychange", function () {
 /* ================= WHATSAPP SHARE ================= */
 document.getElementById("shareButton").addEventListener("click", function () {
     const message =
-        "😂 मेरे साथ एक मजेदार Prank हुआ! अब तुम्हारी बारी है।";
+        " मेरा रिचार्ज सफल हो गया! अब तुम्हारी बारी है।";
     const link = window.location.href;
 
     const whatsappURL =
