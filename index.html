@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>जनकल्याण रिचार्ज योजना – काल्पनिक मनोरंजन पोर्टल</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= POPUP ================= -->
+<div class="popup-overlay" id="popupOverlay">
+    <div class="popup-box">
+        <div class="popup-title">📢 महत्वपूर्ण सूचना</div>
+        <div class="popup-body">
+            <p><strong>यह एक काल्पनिक मनोरंजन पोर्टल है।</strong> कोई वास्तविक सरकारी योजना, रिचार्ज या भुगतान नहीं है।</p>
+            <ul>
+                <li>अपना नाम और 10 अंकों का मोबाइल नंबर भरें।</li>
+                <li>नंबर कहीं सेव नहीं किया जाता।</li>
+                <li>"आगे बढ़ें" दबाने पर 10 सेकंड की प्रोसेसिंग दिखेगी।</li>
+                <li>फिर एक मजेदार वीडियो अपने आप चलेगा (लूप में)।</li>
+                <li>नीचे WhatsApp शेयर बटन से दोस्तों को भेज सकते हैं।</li>
+                <li>कमेंट बॉक्स में लिखा संदेश सेव नहीं होता—केवल डेमो है।</li>
+            </ul>
+            <p class="popup-note">कृपया "समझ गया" दबाकर आगे बढ़ें।</p>
+        </div>
+        <button class="popup-btn" id="popupCloseBtn" type="button">समझ गया</button>
+    </div>
+</div>
+
+<header>
+    <div class="header-title">जनकल्याण रिचार्ज योजना</div>
+    <div class="header-sub">काल्पनिक मनोरंजन पोर्टल – यह वास्तविक सरकारी योजना नहीं है</div>
+</header>
+
+<div class="notice">
+    ⚠️ सूचना: यह केवल मनोरंजन के लिए है। कोई वास्तविक रिचार्ज, भुगतान या सरकारी सेवा नहीं।
+</div>
+
+<!-- ================= HOME ONLY: BANNER ================= -->
+<div class="home-only" id="homeBanner">
+    <div class="banner-wrap">
+        <img src="banner.jpeg" alt="योजना बैनर" class="banner-img"
+             onerror="this.parentNode.style.display='none'">
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- FORM SCREEN -->
+    <section id="formScreen">
+        <div class="heading">मुफ्त मोबाइल रिचार्ज (डेमो)</div>
+        <div class="content">
+            <p class="description">
+                मनोरंजन के लिए अपना नाम और 10 अंकों का मोबाइल नंबर दर्ज करें।
+                <br><strong>नंबर कहीं सेव नहीं किया जाता।</strong>
+            </p>
+
+            <form id="rechargeForm" novalidate>
+                <label for="userName">आवेदक का नाम</label>
+                <input type="text" id="userName" placeholder="अपना नाम लिखें" maxlength="30" required>
+
+                <label for="mobile">मोबाइल नंबर</label>
+                <input type="tel" id="mobile" placeholder="10 अंकों का मोबाइल नंबर"
+                       inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required>
+
+                <button class="submit-btn" type="submit">आगे बढ़ें</button>
+            </form>
+
+            <p class="small-note">Demo only • कोई वास्तविक रिचार्ज नहीं होगा।</p>
+        </div>
+    </section>
+
+    <!-- PROCESSING SCREEN -->
+    <section id="loadingScreen" class="hidden">
+        <div class="heading">आवेदन की स्थिति</div>
+        <div class="progress-box">
+            <p>आपका आवेदन प्रोसेस हो रहा है...</p>
+            <div class="percent" id="percent">0%</div>
+            <div class="progress-bg">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="loading-text" id="loadingText">कृपया प्रतीक्षा करें...</p>
+        </div>
+    </section>
+
+    <!-- VIDEO SCREEN -->
+    <section id="resultScreen" class="hidden">
+        <div class="heading">आवेदन की अंतिम स्थिति</div>
+        <div class="result">
+
+            <div class="video-wrap" id="videoWrap">
+                <video id="prankVideo"
+                       autoplay
+                       muted
+                       loop
+                       playsinline
+                       webkit-playsinline
+                       preload="auto"
+                       controlslist="nodownload nofullscreen noremoteplayback"
+                       disablepictureinpicture>
+                    <source id="videoSource" src="dog.mp4" type="video/mp4">
+                </video>
+                <div class="character-name" id="characterName">दोस्त</div>
+            </div>
+
+            <div class="message" id="finalMessage">😂 अरे! आपके साथ Prank हुआ!</div>
+
+            <button class="whatsapp-btn" id="shareButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.52 3.48A11.8 11.8 0 0 0 12.1 0C5.53 0 .18 5.35.18 11.92c0 2.1.55 4.15 1.6 5.96L.08 24l6.27-1.64a11.9 11.9 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92a11.84 11.84 0 0 0-3.51-8.43zM12.1 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.87 9.87 0 0 1-1.51-5.27c0-5.47 4.45-9.92 9.93-9.92a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.92 9.92zm5.45-7.43c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/>
+                </svg>
+                WhatsApp पर शेयर करें
+            </button>
+        </div>
+    </section>
+
+</div>
+
+<!-- ================= HOME ONLY: DETAILS + COMMENTS ================= -->
+<div class="home-only" id="homeExtras">
+    <div class="container">
+        <section class="details-section">
+            <div class="heading">योजना की जानकारी</div>
+            <div class="details-content">
+                <p>यह एक <strong>काल्पनिक मनोरंजन पोर्टल</strong> है जो सरकारी योजनाओं के पोर्टल जैसा दिखता है, लेकिन इससे कोई वास्तविक रिचार्ज या भुगतान नहीं होता।</p>
+                <ul>
+                    <li><strong>योजना का नाम:</strong> जनकल्याण रिचार्ज योजना (डेमो)</li>
+                    <li><strong>पात्रता:</strong> कोई नहीं — केवल मनोरंजन</li>
+                    <li><strong>लाभ:</strong> कोई वास्तविक लाभ नहीं</li>
+                    <li><strong>आवश्यक दस्तावेज:</strong> कोई नहीं</li>
+                    <li><strong>प्रक्रिया:</strong> नाम व नंबर भरें → 10 सेकंड प्रोसेसिंग → मजेदार वीडियो</li>
+                    <li><strong>डेटा सुरक्षा:</strong> नाम/नंबर कहीं सेव नहीं होता</li>
+                </ul>
+                <p class="details-warn">⚠️ यह वास्तविक सरकारी योजना नहीं है। किसी भी प्रकार का भुगतान न करें।</p>
+            </div>
+        </section>
+
+        <section class="comments-section">
+            <div class="heading">💬 लोगों की प्रतिक्रियाएँ (डेमो)</div>
+            <div class="comments-content">
+
+                <div class="comment-list" id="commentList">
+
+                    <div class="comment-item">
+                        <img class="comment-avatar" src="https://picsum.photos/seed/rahul/80/80" alt="राहुल" loading="lazy">
+                        <div class="comment-body">
+                            <strong>राहुल शर्मा</strong>
+                            <span>😂 मुझे रिचार्ज मिल गया! क्या बात है!</span>
+                        </div>
+                    </div>
+
+                    <div class="comment-item">
+                        <img class="comment-avatar" src="https://picsum.photos/seed/priya/80/80" alt="प्रिया" loading="lazy">
+                        <div class="comment-body">
+                            <strong>प्रिया वर्मा</strong>
+                            <span>😂 हाहा, मैंने भी अपना नाम डाला—मजेदार है!</span>
+                        </div>
+                    </div>
+
+                    <div class="comment-item">
+                        <img class="comment-avatar" src="https://picsum.photos/seed/amit/80/80" alt="अमित" loading="lazy">
+                        <div class="comment-body">
+                            <strong>अमित कुमार</strong>
+                            <span>😆 भाई मुझे तो ₹499 का रिचार्ज मिला! (मजाक है)</span>
+                        </div>
+                    </div>
+
+                    <div class="comment-item">
+                        <img class="comment-avatar" src="https://picsum.photos/seed/sonu/80/80" alt="सोनू" loading="lazy">
+                        <div class="comment-body">
+                            <strong>सोनू</strong>
+                            <span>🤣 दोस्तों को भेजो, सबका यही हाल होगा!</span>
+                        </div>
+                    </div>
+
+                    <div class="comment-item">
+                        <img class="comment-avatar" src="https://picsum.photos/seed/neha/80/80" alt="नेहा" loading="lazy">
+                        <div class="comment-body">
+                            <strong>नेहा गुप्ता</strong>
+                            <span>😄 शुरू में लगा सच में रिचार्ज मिलेगा, फिर पता चला प्रैंक है!</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="comment-form">
+                    <input type="text" id="commentInput" placeholder="अपनी प्रतिक्रिया लिखें..." maxlength="120">
+                    <button id="commentSendBtn" type="button">भेजें</button>
+                </div>
+                <p class="comment-note" id="commentNote">
+                    (डेमो: भेजा गया कमेंट सेव नहीं होता)
+                </p>
+            </div>
+        </section>
+    </div>
+</div>
+
+<footer>
+    यह वेबसाइट केवल मनोरंजन के उद्देश्य से बनाई गई है। कोई वास्तविक सेवा नहीं।
+    <br><br>© 2026 Prank Entertainment
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
