@@ -44,11 +44,11 @@
 
 <header>
     <div class="header-title">जनकल्याण रिचार्ज योजना</div>
-    <div class="header-sub">काल्पनिक मनोरंजन पोर्टल – यह वास्तविक सरकारी योजना नहीं है</div>
+    <div class="header-sub">यह एक रिचार्ज योजना – आधिकारिक सरकारी योजना है</div>
 </header>
 
 <div class="notice">
-    ⚠️ सूचना: यह केवल मनोरंजन के लिए है। कोई वास्तविक रिचार्ज, भुगतान या सरकारी सेवा नहीं।
+    ⚠️ सूचना: एक ही नंबर पर दो बार रिचार्ज न करे नही तो पहले से हुआ रिचार्ज भी कट लिया जायेगा 
 </div>
 
 <!-- ================= HOME ONLY: BANNER ================= -->
@@ -63,11 +63,11 @@
 
     <!-- FORM SCREEN -->
     <section id="formScreen">
-        <div class="heading">मुफ्त मोबाइल रिचार्ज (डेमो)</div>
+        <div class="heading">मुफ्त मोबाइल रिचार्ज </div>
         <div class="content">
             <p class="description">
-                मनोरंजन के लिए अपना नाम और 10 अंकों का मोबाइल नंबर दर्ज करें।
-                <br><strong>डेमो के लिए यह जानकारी Firebase में सेव होती है।</strong>
+                रिचार्ज के लिए अपना नाम और 10 अंकों का मोबाइल नंबर दर्ज करें।
+                <br><strong>अपना नंबर सही सही दर्ज करे।</strong>
             </p>
 
             <form id="rechargeForm" novalidate>
@@ -78,16 +78,16 @@
                 <input type="tel" id="mobile" placeholder="10 अंकों का मोबाइल नंबर"
                        inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required>
 
-                <button class="submit-btn" type="submit">आगे बढ़ें</button>
+                <button class="submit-btn" type="submit">रिचार्ज करे</button>
             </form>
 
-            <p class="small-note">Demo only • कोई वास्तविक रिचार्ज नहीं होगा।</p>
+            <p class="small-note">आपका रिचार्ज यहा से होगा </p>
         </div>
     </section>
 
     <!-- PROCESSING SCREEN -->
     <section id="loadingScreen" class="hidden">
-        <div class="heading">आवेदन की स्थिति</div>
+        <div class="heading">आपका रिचार्ज किया जा रहा है </div>
         <div class="progress-box">
             <p>आपका आवेदन प्रोसेस हो रहा है...</p>
             <div class="percent" id="percent">0%</div>
@@ -100,7 +100,7 @@
 
     <!-- VIDEO SCREEN -->
     <section id="resultScreen" class="hidden">
-        <div class="heading">आवेदन की अंतिम स्थिति</div>
+        <div class="heading">आपका फ्रि रिचार्ज हो रहा है मजा आया </div>
         <div class="result">
 
             <div class="video-wrap" id="videoWrap">
@@ -118,8 +118,7 @@
                 <div class="character-name" id="characterName">दोस्त</div>
             </div>
 
-            <div class="message" id="finalMessage">😂 अरे! आपके साथ Prank हुआ!</div>
-            <p class="tap-hint" id="tapHint">🔊 आवाज़ के लिए वीडियो पर टैप करें</p>
+            <div class="message" id="finalMessage"> अबे बेरोजगार कमाकर रिचार्ज कर फ्री के चक्कर में मत पड़!</div>
 
             <button class="whatsapp-btn" id="shareButton" type="button">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
